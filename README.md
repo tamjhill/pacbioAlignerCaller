@@ -27,7 +27,6 @@ Runs PacBio's HiFi-human-WGS-WDL pipeline on Myriad using Cromwell and singulari
   
   **All of the <prefix> strings must be updated with local prefixes for both of the tsv index files** - note that some lines list multiple paths [could automate this in future but not too many lines to just change manually for now]
 
-  (Alternatively - keep the paths to my reference files and I'll change the permissions.)
 
   5)	Copy backend HPC input json file and update each field with the specific sample(s) info and local paths to the reference files retrieved from the bundle in step 3:
 
@@ -36,7 +35,7 @@ Runs PacBio's HiFi-human-WGS-WDL pipeline on Myriad using Cromwell and singulari
   "humanwgs_singleton.sample_id": "String",   											#unique ID for the sample
   "humanwgs_singleton.sex": "String? (optional, ['MALE', 'FEMALE', null])",  			#used for genotypng
   "humanwgs_singleton.hifi_reads": [
-    "/rdss/rd01/ritd-ag-project-rd01is-rdspi25/LongReads/path/to/bam/file.bam"  ],    	#Array of paths to HiFi reads in unaligned BAM format.
+    "/path/to/bam/file.bam"  ],    	#Array of paths to HiFi reads in unaligned BAM format.
   "humanwgs_singleton.phenotypes": "String? (optional)", 								#csv list of HPO terms, if omitted, tertiary analysis skipped.
   "humanwgs_singleton.ref_map_file": "/path/to/reference/file/hifi-wdl-resources-v2.0.0/GRCh38.ref_map.v2p0p0.template.tsv",   		#tsv containing ref genome file paths
   "humanwgs_singleton.tertiary_map_file": "/path/to/reference/file/hifi-wdl-resources-v2.0.0/GRCh38.tertiary_map.v2p0p0.template.tsv", #tsv containing tertiary analysis file paths and thresholds (if omitted, tertiary analysis is skipped);
